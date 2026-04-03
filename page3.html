@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Message 💌</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:Arial;
+  background:#fff0f5;
+  color:#333;
+  padding:50px;
+}
+
+.box{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+  max-width:400px;
+  margin:auto;
+}
+
+h2{
+  color:#ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>💌 Dear Saniya</h2>
+<p id="text"></p>
+</div>
+
+<script>
+let msg="I love you so much more than you think... ❤️\n\nTum meri life ka sabse beautiful part ho 💖\n\nतुम हँसती हो तो दिल खुश हो जाता है...\n\nWill you stay with me forever? 😳";
+
+let i=0;
+function type(){
+  if(i<msg.length){
+    document.getElementById("text").innerHTML+=msg.charAt(i);
+    i++;
+    setTimeout(type,50);
+  }
+}
+type();
+</script>
+
+</body>
+</html>

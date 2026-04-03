@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hey... ❤️</title>
+  <style>
+    body {
+      margin:0;
+      text-align:center;
+      font-family: Arial;
+      background:black;
+      color:white;
+      overflow:hidden;
+    }
+
+    h1 {
+      margin-top:150px;
+      font-size:40px;
+      animation: fadeIn 3s;
+    }
+
+    p {
+      opacity:0;
+      animation: fadeIn 3s forwards;
+      animation-delay:2s;
+    }
+
+    button {
+      margin-top:30px;
+      padding:15px 30px;
+      font-size:18px;
+      border:none;
+      border-radius:10px;
+      background:#ff4d6d;
+      color:white;
+      cursor:pointer;
+      opacity:0;
+      animation: fadeIn 3s forwards;
+      animation-delay:4s;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0;}
+      to {opacity:1;}
+    }
+
+    /* Stars */
+    .star {
+      position:absolute;
+      width:2px;
+      height:2px;
+      background:white;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      50% {opacity:0;}
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Hey... ❤️</h1>
+<p>I have something special for you...</p>
+
+<a href="page2.html">
+  <button>Click to Continue 💫</button>
+</a>
+
+<script>
+for(let i=0;i<100;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"vh";
+  star.style.left=Math.random()*100+"vw";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>

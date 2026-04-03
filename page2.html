@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Just One Question 😏</title>
+
+<style>
+body{
+  margin:0;
+  text-align:center;
+  font-family:Arial;
+  background:linear-gradient(to right,#ff6a88,#ff99ac);
+  color:white;
+  overflow:hidden;
+}
+
+h1{
+  margin-top:120px;
+  font-size:35px;
+}
+
+p{
+  font-size:18px;
+  opacity:0.8;
+}
+
+button{
+  padding:12px 25px;
+  font-size:18px;
+  margin:20px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes{
+  background:green;
+  color:white;
+}
+
+#yes:hover{
+  transform:scale(1.1);
+}
+
+#no{
+  background:red;
+  color:white;
+  position:absolute;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  color:#ff4d6d;
+  animation:float 4s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-600px);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Wait… 😳</h1>
+<p>Before you go ahead… tell me honestly 💖</p>
+
+<h2>Do you feel something special? ❤️</h2>
+
+<button id="yes" onclick="nextPage()">Yes 💖</button>
+<button id="no" onmouseover="moveBtn()">No 😅</button>
+
+<script>
+function nextPage(){
+  window.location.href="page3.html";
+}
+
+function moveBtn(){
+  let btn=document.getElementById("no");
+  let x=Math.random()*(window.innerWidth-100);
+  let y=Math.random()*(window.innerHeight-100);
+  btn.style.left=x+"px";
+  btn.style.top=y+"px";
+}
+
+/* floating hearts */
+function createHeart(){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },4000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
